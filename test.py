@@ -36,7 +36,7 @@ def open_cell(x, y, field, mask):
     h = len(field[0])
     if field[x][y] == 0:
         if x > 0 and y > 0 and mask[x-1][y-1] == 0: open_cell(x-1, y-1, field, mask)
-        if x > 0 and mask[x-1][y] == 0: open_cell(x-1, y, field, field)
+        if x > 0 and mask[x-1][y] == 0: open_cell(x-1, y, field, mask)
         if x > 0 and y < h-1 and mask[x-1][y+1] == 0: open_cell(x-1, y+1, field, mask)
         if y > 0 and mask[x][y-1] == 0: open_cell(x, y-1, field, mask)
         if y < h-1 and mask[x][y+1] == 0: open_cell(x, y+1, field, mask)
@@ -76,6 +76,7 @@ while run:
     if(counter == 30):
         counter = 0
         seconds += 1
+        seconds = seconds%1000
     for e in pygame.event.get():
         if e.type == pygame.QUIT:
             run = False
@@ -156,7 +157,7 @@ while run:
             tx = font.render("Loose", True, (0, 0, 0))
             screen.blit(tx, (WIDTH*20-20, 20))
     else:
-        pygame.draw.rect(screen, (200, 200, 200), (WIDTH*20-20, 20, 40*6, 40))
+        pygame.draw.rect(screen, (200, 200, 200), (WIDTH*20-20, 20, 40*3, 40))
 
     pygame.display.flip()
 
